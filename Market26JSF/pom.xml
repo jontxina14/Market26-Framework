@@ -83,6 +83,13 @@ beharko dira.
 			<version>0.0.1-SNAPSHOT</version>
 		</dependency>
 
+		<dependency>
+			<groupId>org.primefaces</groupId>
+			<artifactId>primefaces</artifactId>
+			<version>15.0.19</version>
+			<classifier>jakarta</classifier>
+		</dependency>
+
 	</dependencies>
 	<build>
 		<!-- Izena ezartzen ez bada WAR fitxategia

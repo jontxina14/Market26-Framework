@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
-	xmlns:f="jakarta.faces.core">
+	xmlns:f="jakarta.faces.core" xmlns:p="primefaces">
 <f:view>
 	<h:head>
 		<title>Eskaintza ikusi</title>
@@ -41,7 +41,7 @@
 			rendered="#{querySalesBean.aukeratua == null}" style="color:red" />
 
 		<p>
-			<h:button value="Itxi" outcome="EskaintzaKontsultatu" />
+			<p:button value="Itxi" outcome="EskaintzaKontsultatu" />
 		</p>
 	</h:body>
 </f:view>

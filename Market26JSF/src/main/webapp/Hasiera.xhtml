@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
-	xmlns:f="jakarta.faces.core" >
+	xmlns:f="jakarta.faces.core" xmlns:p="primefaces">
 <f:view>
 	<h:head>
 		<title>Market26</title>
@@ -10,8 +10,10 @@
 		<h:form>
 			<h3>Aukeratu egin nahi duzuna</h3>
 			<p>
-				<h:commandButton value="Sortu eskaintza" action="EskaintzaSortu" />
-				<h:commandButton value="Eskaintzak kontsultatu" action="EskaintzaKontsultatu" />
+				<p:commandButton value="Sortu eskaintza" action="EskaintzaSortu"
+					ajax="false" style="margin-right:20px;" />
+				<p:commandButton value="Eskaintzak kontsultatu" action="EskaintzaKontsultatu"
+					ajax="false" />
 			</p>
 		</h:form>
 	</h:body>

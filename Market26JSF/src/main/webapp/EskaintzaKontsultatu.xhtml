@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
-	xmlns:f="jakarta.faces.core">
+	xmlns:f="jakarta.faces.core" xmlns:p="primefaces">
 <f:view>
 	<h:head>
 		<title>Eskaintzak kontsultatu</title>
@@ -11,38 +11,39 @@
 		<h:form id="kontsultaForm">
 			<p>
 				<h:inputText id="bilaketa" value="#{querySalesBean.bilaketa}" />
-				<h:commandButton value="Bilatu" action="#{querySalesBean.bilatu}" />
+				<p:commandButton value="Bilatu" action="#{querySalesBean.bilatu}"
+					ajax="false" style="margin-left:10px;" />
 			</p>
 
 			<h:outputText value="#{querySalesBean.mezua}" style="color:red" />
 
-			<h:dataTable id="taula" value="#{querySalesBean.salmentak}"
-				var="item" border="1">
+			<p:dataTable id="taula" value="#{querySalesBean.salmentak}"
+				var="item">
 				<f:facet name="header">Produktuak</f:facet>
 
-				<h:column>
+				<p:column>
 					<f:facet name="header">Izenburua</f:facet>
 					#{item.title}
-				</h:column>
-				<h:column>
+				</p:column>
+				<p:column>
 					<f:facet name="header">Prezioa</f:facet>
 					#{item.price}
-				</h:column>
-				<h:column>
+				</p:column>
+				<p:column>
 					<f:facet name="header">Argitaratze data</f:facet>
 					<h:outputText value="#{item.publicationDate}">
 						<f:convertDateTime pattern="dd-MM-yyyy" />
 					</h:outputText>
-				</h:column>
-				<h:column>
+				</p:column>
+				<p:column>
 					<f:facet name="header"></f:facet>
-					<h:commandButton value="Ikusi"
-						action="#{querySalesBean.ikusi(item)}" />
-				</h:column>
-			</h:dataTable>
+					<p:commandButton value="Ikusi"
+						action="#{querySalesBean.ikusi(item)}" ajax="false" />
+				</p:column>
+			</p:dataTable>
 
 			<p>
-				<h:button value="Itxi" outcome="Hasiera" />
+				<p:button value="Itxi" outcome="Hasiera" />
 			</p>
 		</h:form>
 	</h:body>
