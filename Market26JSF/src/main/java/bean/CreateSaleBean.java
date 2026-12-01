@@ -5,12 +5,13 @@ import java.io.InputStream;
 import java.io.Serializable;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 
 import businessLogic.BLFacade;
 import configuration.UtilDate;
-import gui.Utils;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Named;
 import jakarta.servlet.http.Part;
@@ -18,7 +19,7 @@ import jakarta.servlet.http.Part;
 @Named("createSaleBean")
 @SessionScoped
 public class CreateSaleBean implements Serializable{
-	
+
 	private static final long serialVersionUID = 1L;
 
 	BLFacade facadeBL = FacadeBean.getBusinessLogic();
@@ -29,14 +30,15 @@ public class CreateSaleBean implements Serializable{
 	private String egoera;
 	private Date data = new Date();
 	private String mezua;
-	private List<String> egoerak = Utils.getStatus();
+	private List<String> egoerak = new ArrayList<String>(Arrays.asList("Berria","Oso Ona","Egokia","Oso zaharra"));
+
 	private Part argazkia;
 
 	private String sellerMail = "seller1@gmail.com";
 
 	public String sortu() {
 		try {
-			
+
 			File img = null;
 			if (argazkia != null && argazkia.getSize() > 0) {
 				img = File.createTempFile("argazkia_", "_" + argazkia.getSubmittedFileName());
@@ -44,7 +46,7 @@ public class CreateSaleBean implements Serializable{
 					Files.copy(in, img.toPath(), StandardCopyOption.REPLACE_EXISTING);
 				}
 			}
-			
+
 			int numStatus = egoerak.indexOf(egoera);
 
 			facadeBL.createSale(izenburua, deskribapena, numStatus, prezioa, UtilDate.trim(data), sellerMail, img);
@@ -71,7 +73,7 @@ public class CreateSaleBean implements Serializable{
 
 	public Date getData() { return data; }
 	public void setData(Date data) { this.data = data; }
-	
+
 	public Part getArgazkia() { return argazkia; }
 	public void setArgazkia(Part argazkia) { this.argazkia = argazkia; }
 

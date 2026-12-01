@@ -1,6 +1,7 @@
 package bean;
 
 import java.io.Serializable;
+import java.util.Arrays;
 import java.util.Base64;
 import java.util.Date;
 import java.util.List;
@@ -12,7 +13,6 @@ import javax.imageio.ImageIO;
 import businessLogic.BLFacade;
 import configuration.UtilDate;
 import domain.Sale;
-import gui.Utils;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Named;
 
@@ -29,6 +29,7 @@ public class QuerySalesBean implements Serializable {
 	private Sale aukeratua;
 	private String mezua;
 	private String irudia;
+	private static final List<String> EGOERAK = Arrays.asList("Berria", "Oso Ona", "Egokia", "Oso zaharra");
 
 	public String bilatu() {
 		try {
@@ -73,12 +74,12 @@ public class QuerySalesBean implements Serializable {
 			return null;
 		}
 	}
-	
 
-	
 	public String getEgoeraTestua() {
 		if (aukeratua == null) return "";
-		return Utils.getStatus(aukeratua.getStatus());
+		int status = aukeratua.getStatus();
+		if (status < 0 || status >= EGOERAK.size()) return "";
+		return EGOERAK.get(status);
 	}
 
 	public String getBilaketa() { return bilaketa; }
@@ -91,5 +92,5 @@ public class QuerySalesBean implements Serializable {
 	public String getMezua() { return mezua; }
 
 	public String getIrudia() { return irudia; }
-	
+
 }
