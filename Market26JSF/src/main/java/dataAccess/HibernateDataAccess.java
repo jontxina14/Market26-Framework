@@ -6,7 +6,6 @@ import java.io.File;
 import java.io.IOException;
 import java.util.Date;
 import java.util.List;
-import java.util.ResourceBundle;
 
 import javax.imageio.ImageIO;
 
@@ -86,12 +85,10 @@ public class HibernateDataAccess {
 		System.out.println(">> HibernateDataAccess: createSale=> title= " + title + " seller=" + sellerEmail);
 
 		if (title == null || description == null || pubDate == null || sellerEmail == null)
-			throw new ParamNullException(
-					ResourceBundle.getBundle("Etiquetas").getString("DataAccess.ParamNullException"));
+			throw new ParamNullException("ERROR, inongo parametrorik ezin da null izan");
 
 		if (pubDate.before(UtilDate.trim(new Date()))) {
-			throw new MustBeLaterThanTodayException(
-					ResourceBundle.getBundle("Etiquetas").getString("DataAccess.ErrorSaleMustBeLaterThanToday"));
+			throw new MustBeLaterThanTodayException("ERROR, data gaur baino beranduago izan behar da");
 		}
 
 		EntityManager em = JPAUtil.getEntityManager();
@@ -105,8 +102,7 @@ public class HibernateDataAccess {
 			}
 			if (seller.doesSaleExists(title)) {
 				em.getTransaction().rollback();
-				throw new SaleAlreadyExistException(
-						ResourceBundle.getBundle("Etiquetas").getString("DataAccess.SaleAlreadyExist"));
+				throw new SaleAlreadyExistException("ERROR, Eskaintza existizen da");
 			}
 
 			Sale sale = seller.addSale(title, description, status, price, pubDate, file);
