@@ -5,19 +5,20 @@
 <f:view>
 	<h:head>
 		<title>Sortu eskaintza</title>
+		<h:outputStylesheet library="css" name="style.css" />
 	</h:head>
 	<h:body>
 		<h1>Sortu eskaintza</h1>
 
-		<h:form id="sortuEsk" enctype="multipart/form-data">
-			<h:panelGrid columns="3">
+		<h:form id="sortuEsk" enctype="multipart/form-data" styleClass="contenedor">
+			<h:panelGrid columns="3" styleClass="formularioa">
 
 				<h:outputLabel for="izenburua" value="Izenburua:" />
 				<h:inputText id="izenburua" value="#{createSaleBean.izenburua}"
 					required="true" requiredMessage="Izenburua beharrezkoa da.">
 					<f:ajax event="blur" render="izenburuaMezua" />
 				</h:inputText>
-				<h:message id="izenburuaMezua" for="izenburua" style="color:red" />
+				<h:message id="izenburuaMezua" for="izenburua" styleClass="errorea" />
 
 				<h:outputLabel for="deskribapena" value="Deskribapena:" />
 				<h:inputTextarea id="deskribapena" rows="4" cols="30"
@@ -25,7 +26,7 @@
 					requiredMessage="Deskribapena beharrezkoa da.">
 					<f:ajax event="blur" render="deskribapenaMezua" />
 				</h:inputTextarea>
-				<h:message id="deskribapenaMezua" for="deskribapena" style="color:red" />
+				<h:message id="deskribapenaMezua" for="deskribapena" styleClass="errorea" />
 
 				<h:outputLabel for="prezioa" value="Prezioa:" />
 				<h:inputText id="prezioa" value="#{createSaleBean.prezioa}"
@@ -35,13 +36,13 @@
 					<f:validateDoubleRange minimum="0.01" />
 					<f:ajax event="blur" render="prezioaMezua" />
 				</h:inputText>
-				<h:message id="prezioaMezua" for="prezioa" style="color:red" />
+				<h:message id="prezioaMezua" for="prezioa" styleClass="errorea" />
 
 				<h:outputLabel for="egoera" value="Produktuaren egoera:" />
 				<h:selectOneMenu id="egoera" value="#{createSaleBean.egoera}">
 					<f:selectItems value="#{createSaleBean.egoerak}" />
 				</h:selectOneMenu>
-				<h:message for="egoera" style="color:red" />
+				<h:message for="egoera" styleClass="errorea" />
 
 				<h:outputLabel for="data" value="Argitaratze data:" />
 				<pf:datePicker id="data" value="#{createSaleBean.data}"
@@ -51,22 +52,24 @@
 					<pf:ajax event="dateSelect" update="dataMezua" />
 					<pf:ajax event="change" update="dataMezua" />
 				</pf:datePicker>
-				<h:message id="dataMezua" for="data" style="color:red" />
+				<h:message id="dataMezua" for="data" styleClass="errorea" />
 
 				<h:outputLabel for="argazkia" value="Argazkia:" />
 				<h:inputFile id="argazkia" value="#{createSaleBean.argazkia}"
 					p:accept="image/jpeg,image/gif,image/png" />
-				<h:message for="argazkia" style="color:red" />
+				<h:message for="argazkia" styleClass="errorea" />
 
 			</h:panelGrid>
 
-			<p>
+			<div class="botoi-lerroa">
 				<pf:commandButton value="Sortu" action="#{createSaleBean.sortu}"
-					ajax="false" style="margin-right:15px;" />
+					ajax="false" />
 				<pf:button value="Itxi" outcome="Hasiera" />
-			</p>
+			</div>
 
-			<h:outputText value="#{createSaleBean.mezua}" style="color:red" />
+			<div class="botoi-lerroa">
+				<h:outputText value="#{createSaleBean.mezua}" styleClass="errorea" />
+			</div>
 		</h:form>
 	</h:body>
 </f:view>

@@ -4,21 +4,23 @@
 <f:view>
 	<h:head>
 		<title>Eskaintzak kontsultatu</title>
+		<h:outputStylesheet library="css" name="style.css" />
 	</h:head>
 	<h:body>
 		<h1>Eskaintzak kontsultatu</h1>
 
-		<h:form id="kontsultaForm">
+		<h:form id="kontsultaForm" styleClass="contenedor">
 			<p>
-				<h:inputText id="bilaketa" value="#{querySalesBean.bilaketa}" />
+				<h:inputText id="bilaketa" value="#{querySalesBean.bilaketa}"
+					styleClass="botoia" />
 				<p:commandButton value="Bilatu" action="#{querySalesBean.bilatu}"
-					ajax="false" style="margin-left:10px;" />
+					ajax="false" />
 			</p>
 
-			<h:outputText value="#{querySalesBean.mezua}" style="color:red" />
+			<h:outputText value="#{querySalesBean.mezua}" styleClass="errorea" />
 
 			<p:dataTable id="taula" value="#{querySalesBean.salmentak}"
-				var="item">
+				var="item" styleClass="taula">
 				<f:facet name="header">Produktuak</f:facet>
 
 				<p:column>

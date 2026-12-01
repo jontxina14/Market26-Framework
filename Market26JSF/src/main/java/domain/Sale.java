@@ -8,8 +8,6 @@ import javax.imageio.ImageIO;
 
 import jakarta.persistence.*;
 
-
-
 @SuppressWarnings("serial")
 @Entity
 public class Sale implements Serializable {

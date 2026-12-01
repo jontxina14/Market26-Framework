@@ -4,45 +4,48 @@
 <f:view>
 	<h:head>
 		<title>Eskaintza ikusi</title>
+		<h:outputStylesheet library="css" name="style.css" />
 	</h:head>
 	<h:body>
 		<h1>Eskaintzaren xehetasunak</h1>
 
-		<h:panelGrid columns="2"
-			rendered="#{querySalesBean.aukeratua != null}">
-			<h:outputText value="Izenburua:" />
-			<h:outputText value="#{querySalesBean.aukeratua.title}" />
+		<div class="contenedor">
+			<h:panelGrid columns="2" styleClass="formularioa"
+				rendered="#{querySalesBean.aukeratua != null}">
+				<h:outputText value="Izenburua:" />
+				<h:outputText value="#{querySalesBean.aukeratua.title}" />
 
-			<h:outputText value="Deskribapena:" />
-			<h:outputText value="#{querySalesBean.aukeratua.description}" />
+				<h:outputText value="Deskribapena:" />
+				<h:outputText value="#{querySalesBean.aukeratua.description}" />
 
-			<h:outputText value="Prezioa:" />
-			<h:outputText value="#{querySalesBean.aukeratua.price}" />
+				<h:outputText value="Prezioa:" />
+				<h:outputText value="#{querySalesBean.aukeratua.price}" />
 
-			<h:outputText value="Egoera:" />
-			<h:outputText value="#{querySalesBean.egoeraTestua}" />
+				<h:outputText value="Egoera:" />
+				<h:outputText value="#{querySalesBean.egoeraTestua}" />
 
-			<h:outputText value="Argitaratze data:" />
-			<h:outputText value="#{querySalesBean.aukeratua.publicationDate}">
-				<f:convertDateTime pattern="yyyy/MM/dd" />
-			</h:outputText>
+				<h:outputText value="Argitaratze data:" />
+				<h:outputText value="#{querySalesBean.aukeratua.publicationDate}">
+					<f:convertDateTime pattern="yyyy/MM/dd" />
+				</h:outputText>
 
-			<h:outputText value="Irudia:" />
-			<h:panelGroup>
-				<h:graphicImage value="#{querySalesBean.irudia}" width="200"
-					rendered="#{not empty querySalesBean.irudia}" />
-				<h:outputText value="Ez dago irudirik" style="color:gray"
-					rendered="#{empty querySalesBean.irudia}" />
-			</h:panelGroup>
+				<h:outputText value="Irudia:" />
+				<h:panelGroup>
+					<h:graphicImage value="#{querySalesBean.irudia}" width="200"
+						rendered="#{not empty querySalesBean.irudia}" />
+					<h:outputText value="Ez dago irudirik" styleClass="errorea"
+						rendered="#{empty querySalesBean.irudia}" />
+				</h:panelGroup>
 
-		</h:panelGrid>
+			</h:panelGrid>
 
-		<h:outputText value="Ez da produkturik aukeratu."
-			rendered="#{querySalesBean.aukeratua == null}" style="color:red" />
+			<h:outputText value="Ez da produkturik aukeratu."
+				rendered="#{querySalesBean.aukeratua == null}" styleClass="errorea" />
 
-		<p>
-			<p:button value="Itxi" outcome="EskaintzaKontsultatu" />
-		</p>
+			<p>
+				<p:button value="Itxi" outcome="EskaintzaKontsultatu" />
+			</p>
+		</div>
 	</h:body>
 </f:view>
 </html>

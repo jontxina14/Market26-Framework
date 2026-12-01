@@ -1,0 +1,110 @@
+body {
+    background-color: #f2f5f9;
+    font-family: "Segoe UI", Verdana, sans-serif;
+    color: #2b2b2b;
+    margin: 0;
+    padding: 30px;
+}
+
+h1 {
+    color: #1f4e79;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.contenedor {
+    max-width: 650px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.formularioa {
+    width: 100%;
+    border-spacing: 0 12px;
+}
+
+.formularioa td:first-child {
+    font-weight: 600;
+    padding-right: 15px;
+    white-space: nowrap;
+}
+
+.formularioa input[type="text"],
+.formularioa textarea,
+.formularioa select {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #b8c4d0;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.formularioa input[type="text"]:focus,
+.formularioa textarea:focus,
+.formularioa select:focus {
+    outline: none;
+    border-color: #1f4e79;
+    box-shadow: 0 0 3px rgba(31, 78, 121, 0.4);
+}
+
+.errorea {
+    color: #c0392b !important;
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+.mezua {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+    color: #1f7a3d;
+}
+
+.botoia {
+    margin-right: 15px;
+}
+
+.botoi-lerroa {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.botoi-lerroa .ui-button,
+.botoi-lerroa button,
+.botoi-lerroa a {
+    margin: 0 8px;
+}
+
+
+
+.mezua {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+    color: #1f7a3d;
+}
+
+.taula {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+
+.taula th {
+    background-color: #1f4e79;
+    color: #ffffff;
+    padding: 8px;
+    text-align: left;
+}
+
+.taula td {
+    padding: 8px;
+    border-bottom: 1px solid #dde3ea;
+}
+
+.taula tr:hover td {
+    background-color: #eef3f8;
+}

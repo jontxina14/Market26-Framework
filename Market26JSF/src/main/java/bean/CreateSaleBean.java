@@ -28,7 +28,7 @@ public class CreateSaleBean implements Serializable{
 	private String deskribapena;
 	private float prezioa;
 	private String egoera;
-	private Date data = new Date();
+	private Date data;
 	private String mezua;
 	private List<String> egoerak = new ArrayList<String>(Arrays.asList("Berria","Oso Ona","Egokia","Oso zaharra"));
 
@@ -48,7 +48,7 @@ public class CreateSaleBean implements Serializable{
 			}
 
 			int numStatus = egoerak.indexOf(egoera);
-
+			
 			facadeBL.createSale(izenburua, deskribapena, numStatus, prezioa, UtilDate.trim(data), sellerMail, img);
 
 			mezua = "Produktua ondo sortu da. ";

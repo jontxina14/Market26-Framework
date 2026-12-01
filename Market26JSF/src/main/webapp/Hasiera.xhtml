@@ -4,17 +4,18 @@
 <f:view>
 	<h:head>
 		<title>Market26</title>
+		<h:outputStylesheet library="css" name="style.css" />
 	</h:head>
 	<h:body>
 		<h1>Market26</h1>
-		<h:form>
+		<h:form styleClass="contenedor">
 			<h3>Aukeratu egin nahi duzuna</h3>
-			<p>
+			<div class="botoi-lerroa">
 				<p:commandButton value="Sortu eskaintza" action="EskaintzaSortu"
-					ajax="false" style="margin-right:20px;" />
+					ajax="false" />
 				<p:commandButton value="Eskaintzak kontsultatu" action="EskaintzaKontsultatu"
 					ajax="false" />
-			</p>
+			</div>
 		</h:form>
 	</h:body>
 </f:view>

@@ -78,9 +78,7 @@ public class HibernateDataAccess {
 		}
 	}
 
-	public Sale createSale(String title, String description, int status, float price, Date pubDate,
-			String sellerEmail, File file)
-					throws ParamNullException, MustBeLaterThanTodayException, SaleAlreadyExistException {
+	public Sale createSale(String title, String description, int status, float price, Date pubDate, String sellerEmail, File file) throws ParamNullException, MustBeLaterThanTodayException, SaleAlreadyExistException {
 
 		System.out.println(">> HibernateDataAccess: createSale=> title= " + title + " seller=" + sellerEmail);
 
@@ -126,10 +124,7 @@ public class HibernateDataAccess {
 		EntityManager em = JPAUtil.getEntityManager();
 		try {
 			em.getTransaction().begin();
-			List<Sale> res = em
-					.createQuery("SELECT s FROM Sale s WHERE s.title LIKE ?1", Sale.class)
-					.setParameter(1, "%" + desc + "%")
-					.getResultList();
+			List<Sale> res = em.createQuery("SELECT s FROM Sale s WHERE s.title LIKE ?1", Sale.class).setParameter(1, "%" + desc + "%").getResultList();
 			em.getTransaction().commit();
 			return res;
 		} catch (RuntimeException e) {
@@ -147,11 +142,7 @@ public class HibernateDataAccess {
 		EntityManager em = JPAUtil.getEntityManager();
 		try {
 			em.getTransaction().begin();
-			List<Sale> res = em
-					.createQuery("SELECT s FROM Sale s WHERE s.title LIKE ?1 AND s.pubDate <= ?2", Sale.class)
-					.setParameter(1, "%" + desc + "%")
-					.setParameter(2, pubDate)
-					.getResultList();
+			List<Sale> res = em.createQuery("SELECT s FROM Sale s WHERE s.title LIKE ?1 AND s.pubDate <= ?2", Sale.class).setParameter(1, "%" + desc + "%").setParameter(2, pubDate).getResultList();
 			em.getTransaction().commit();
 			return res;
 		} catch (RuntimeException e) {
