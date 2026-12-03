@@ -19,7 +19,7 @@ public class Seller implements Serializable {
 	private String email;
 	private String name;
 	private String password;
-	@OneToMany(mappedBy = "seller", fetch=FetchType.EAGER, cascade=CascadeType.PERSIST)
+	@OneToMany(mappedBy = "seller", fetch=FetchType.LAZY, cascade=CascadeType.PERSIST)
 	private List<Sale> sales=new ArrayList<Sale>();
 
 	public Seller() {
@@ -110,14 +110,5 @@ public class Seller implements Serializable {
 		if (email != other.email)
 			return false;
 		return true;
-	}
-
-	/*public boolean doesSaleExist(String title, String description, int status, float price, Date pubDate) {
-		// TODO Auto-generated method stub
-		return true;
-	}*/
-
-	public Sale removeSale (String title, String description) {
-		return null;
 	}
 }

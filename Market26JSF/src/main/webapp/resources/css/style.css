@@ -12,6 +12,11 @@ h1 {
     margin-bottom: 25px;
 }
 
+h3 {
+    text-align: center;
+    margin-top: 0;
+}
+
 .contenedor {
     max-width: 650px;
     margin: 0 auto;
@@ -33,6 +38,7 @@ h1 {
 }
 
 .formularioa input[type="text"],
+.formularioa input[type="password"],
 .formularioa textarea,
 .formularioa select {
     width: 100%;
@@ -43,6 +49,7 @@ h1 {
 }
 
 .formularioa input[type="text"]:focus,
+.formularioa input[type="password"]:focus,
 .formularioa textarea:focus,
 .formularioa select:focus {
     outline: none;
@@ -63,35 +70,34 @@ h1 {
     color: #1f7a3d;
 }
 
-.botoia {
-    margin-right: 15px;
-}
-
 .botoi-lerroa {
-    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
     margin-top: 20px;
 }
 
-.botoi-lerroa .ui-button,
-.botoi-lerroa button,
-.botoi-lerroa a {
-    margin: 0 8px;
+.bilaketa-lerroa {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
 }
 
-
-
-.mezua {
-    display: block;
-    margin-top: 15px;
-    font-weight: 600;
-    color: #1f7a3d;
+.bilaketa-lerroa input[type="text"] {
+    flex: 1;
+    padding: 6px 8px;
+    border: 1px solid #b8c4d0;
+    border-radius: 5px;
+    box-sizing: border-box;
 }
 
 .taula {
     width: 100%;
     border-collapse: collapse;
 }
-
 
 .taula th {
     background-color: #1f4e79;

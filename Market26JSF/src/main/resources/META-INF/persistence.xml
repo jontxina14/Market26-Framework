@@ -24,7 +24,7 @@
 			<property name="hibernate.hbm2ddl.auto" value="update" />
 			<property name="hibernate.connection.autocommit"
 				value="false" />
-			<property name="hibernate.connection.pool_size" value="1" />
+			<property name="hibernate.connection.pool_size" value="10" />
 			<property name="hibernate.current_session_context_class"
 				value="thread" />
 		</properties>

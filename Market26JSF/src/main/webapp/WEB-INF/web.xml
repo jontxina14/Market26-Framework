@@ -23,6 +23,7 @@
 		<param-name>javax.faces.DEFAULT_SUFFIX</param-name>
 		<param-value>.xhtml</param-value>
 	</context-param>
+	
 	<!-- Hasierako JSFak -->
 	<welcome-file-list>
 		<welcome-file>Hasiera.xhtml</welcome-file>

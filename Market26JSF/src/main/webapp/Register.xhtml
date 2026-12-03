@@ -8,41 +8,46 @@
 	</h:head>
 	<h:body>
 		<h1>Erregistratu</h1>
-		<div class="contenedor">
-			<h:form>
-				<h:panelGrid columns="3" styleClass="formularioa">
-					<h:outputLabel for="email" value="Emaila:" />
-					<h:inputText id="email" value="#{registerBean.email}"
-						required="true" requiredMessage="Emaila beharrezkoa da."
-						validatorMessage="Emailaren formatua ez da zuzena.">
-						<f:validateRegex pattern=".+@.+\..+" patternMessage="Email formatu baliogabea" />
-					</h:inputText>
-					<h:message for="email" styleClass="errorea" />
+		<h:form id="registerForm" styleClass="contenedor">
+			<h:panelGrid columns="3" styleClass="formularioa">
+				<h:outputLabel for="email" value="Emaila:" />
+				<h:inputText id="email" value="#{registerBean.email}"
+					required="true" requiredMessage="Emaila beharrezkoa da.">
+					<f:validateRegex pattern=".+@.+\..+" />
+					<f:ajax event="blur" render="emailMezua" />
+				</h:inputText>
+				<h:message id="emailMezua" for="email" styleClass="errorea" />
 
-					<h:outputLabel for="izena" value="Izena:" />
-					<h:inputText id="izena" value="#{registerBean.izena}"
-						required="true" requiredMessage="Izena beharrezkoa da." />
-					<h:message for="izena" styleClass="errorea" />
+				<h:outputLabel for="izena" value="Izena:" />
+				<h:inputText id="izena" value="#{registerBean.izena}"
+					required="true" requiredMessage="Izena beharrezkoa da.">
+					<f:ajax event="blur" render="izenaMezua" />
+				</h:inputText>
+				<h:message id="izenaMezua" for="izena" styleClass="errorea" />
 
-					<h:outputLabel for="pass" value="Pasahitza:" />
-					<h:inputSecret id="pass" value="#{registerBean.pasahitza}"
-						required="true" requiredMessage="Pasahitza beharrezkoa da." />
-					<h:message for="pass" styleClass="errorea" />
+				<h:outputLabel for="pass" value="Pasahitza:" />
+				<h:inputSecret id="pass" value="#{registerBean.pasahitza}"
+					required="true" requiredMessage="Pasahitza beharrezkoa da.">
+					<f:ajax event="blur" render="passMezua" />
+				</h:inputSecret>
+				<h:message id="passMezua" for="pass" styleClass="errorea" />
 
-					<h:outputLabel for="pass2" value="Errepikatu pasahitza:" />
-					<h:inputSecret id="pass2" value="#{registerBean.pasahitza2}"
-						required="true" requiredMessage="Errepikatu pasahitza." />
-					<h:message for="pass2" styleClass="errorea" />
-				</h:panelGrid>
-				<p>
-					<pf:commandButton value="Erregistratu"
-						action="#{registerBean.erregistratu}" ajax="false"
-						styleClass="botoia" />
-					<pf:button value="Itxi" outcome="Hasiera" />
-				</p>
-				<h:messages globalOnly="true" styleClass="errorea" />
-			</h:form>
-		</div>
+				<h:outputLabel for="pass2" value="Errepikatu pasahitza:" />
+				<h:inputSecret id="pass2" value="#{registerBean.pasahitza2}"
+					required="true" requiredMessage="Errepikatu pasahitza.">
+					<f:ajax event="blur" render="pass2Mezua" />
+				</h:inputSecret>
+				<h:message id="pass2Mezua" for="pass2" styleClass="errorea" />
+			</h:panelGrid>
+
+			<div class="botoi-lerroa">
+				<pf:commandButton value="Erregistratu"
+					action="#{registerBean.erregistratu}" ajax="false" />
+				<pf:button value="Itxi" outcome="Hasiera" />
+			</div>
+
+			<h:messages id="mezuak" globalOnly="true" styleClass="errorea" />
+		</h:form>
 	</h:body>
 </f:view>
 </html>

@@ -10,12 +10,11 @@
 		<h1>Eskaintzak kontsultatu</h1>
 
 		<h:form id="kontsultaForm" styleClass="contenedor">
-			<p>
-				<h:inputText id="bilaketa" value="#{querySalesBean.bilaketa}"
-					styleClass="botoia" />
+			<div class="bilaketa-lerroa">
+				<h:inputText id="bilaketa" value="#{querySalesBean.bilaketa}" />
 				<p:commandButton value="Bilatu" action="#{querySalesBean.bilatu}"
 					ajax="false" />
-			</p>
+			</div>
 
 			<h:outputText value="#{querySalesBean.mezua}" styleClass="errorea" />
 
@@ -34,7 +33,7 @@
 				<p:column>
 					<f:facet name="header">Argitaratze data</f:facet>
 					<h:outputText value="#{item.publicationDate}">
-						<f:convertDateTime pattern="dd-MM-yyyy" />
+						<f:convertDateTime pattern="yyyy/MM/dd" timeZone="Europe/Madrid" />
 					</h:outputText>
 				</p:column>
 				<p:column>
@@ -44,9 +43,9 @@
 				</p:column>
 			</p:dataTable>
 
-			<p>
+			<div class="botoi-lerroa">
 				<p:button value="Itxi" outcome="Hasiera" />
-			</p>
+			</div>
 		</h:form>
 	</h:body>
 </f:view>

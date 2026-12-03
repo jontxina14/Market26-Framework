@@ -8,27 +8,32 @@
 	</h:head>
 	<h:body>
 		<h1>Saioa hasi</h1>
-		<div class="contenedor">
-			<h:form>
-				<h:panelGrid columns="3" styleClass="formularioa">
-					<h:outputLabel for="email" value="Emaila:" />
-					<h:inputText id="email" value="#{loginBean.email}" required="true"
-						requiredMessage="Emaila beharrezkoa da." />
-					<h:message for="email" styleClass="errorea" />
+		<h:form id="loginForm" styleClass="contenedor">
+			<h:panelGrid columns="3" styleClass="formularioa">
+				<h:outputLabel for="email" value="Emaila:" />
+				
+				<h:inputText id="email" value="#{loginBean.email}" required="true"
+					requiredMessage="Emaila beharrezkoa da.">
+					<f:ajax event="blur" render="emailMezua" />
+				</h:inputText>
+				<h:message id="emailMezua" for="email" styleClass="errorea" />
 
-					<h:outputLabel for="pass" value="Pasahitza:" />
-					<h:inputSecret id="pass" value="#{loginBean.pasahitza}"
-						required="true" requiredMessage="Pasahitza beharrezkoa da." />
-					<h:message for="pass" styleClass="errorea" />
-				</h:panelGrid>
-				<p>
-					<pf:commandButton value="Sartu" action="#{loginBean.sartu}"
-						ajax="false" styleClass="botoia" />
-					<pf:button value="Itxi" outcome="Hasiera" />
-				</p>
-				<h:messages globalOnly="true" styleClass="errorea" />
-			</h:form>
-		</div>
+				<h:outputLabel for="pass" value="Pasahitza:" />
+				<h:inputSecret id="pass" value="#{loginBean.pasahitza}"
+					required="true" requiredMessage="Pasahitza beharrezkoa da.">
+					<f:ajax event="blur" render="passMezua" />
+				</h:inputSecret>
+				<h:message id="passMezua" for="pass" styleClass="errorea" />
+			</h:panelGrid>
+
+			<div class="botoi-lerroa">
+				<pf:commandButton value="Sartu" action="#{loginBean.sartu}"
+					ajax="false" />
+				<pf:button value="Itxi" outcome="Hasiera" />
+			</div>
+
+			<h:messages id="mezuak" globalOnly="true" styleClass="errorea" />
+		</h:form>
 	</h:body>
 </f:view>
 </html>

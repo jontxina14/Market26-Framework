@@ -26,7 +26,7 @@
 
 				<h:outputText value="Argitaratze data:" />
 				<h:outputText value="#{querySalesBean.aukeratua.publicationDate}">
-					<f:convertDateTime pattern="yyyy/MM/dd" />
+					<f:convertDateTime pattern="yyyy/MM/dd" timeZone="Europe/Madrid" />
 				</h:outputText>
 
 				<h:outputText value="Irudia:" />
@@ -42,9 +42,9 @@
 			<h:outputText value="Ez da produkturik aukeratu."
 				rendered="#{querySalesBean.aukeratua == null}" styleClass="errorea" />
 
-			<p>
+			<div class="botoi-lerroa">
 				<p:button value="Itxi" outcome="EskaintzaKontsultatu" />
-			</p>
+			</div>
 		</div>
 	</h:body>
 </f:view>

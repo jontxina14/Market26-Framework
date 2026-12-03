@@ -2,6 +2,7 @@ package bean;
 
 import java.io.Serializable;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 
 @Named("userSession")
@@ -22,8 +23,7 @@ public class SessionBean implements Serializable {
 	}
 
 	public String logout() {
-		email = null;
-		name = null;
+		FacesContext.getCurrentInstance().getExternalContext().invalidateSession();
 		return "Hasiera?faces-redirect=true";
 	}
 

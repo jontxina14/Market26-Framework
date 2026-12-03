@@ -12,13 +12,14 @@ import java.util.List;
 
 import businessLogic.BLFacade;
 import configuration.UtilDate;
-import jakarta.enterprise.context.SessionScoped;
+import domain.Sale;
+import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.servlet.http.Part;
 
 @Named("createSaleBean")
-@SessionScoped
+@RequestScoped
 public class CreateSaleBean implements Serializable{
 
 	private static final long serialVersionUID = 1L;
@@ -34,14 +35,16 @@ public class CreateSaleBean implements Serializable{
 	private List<String> egoerak = new ArrayList<String>(Arrays.asList("Berria","Oso Ona","Egokia","Oso zaharra"));
 
 	private Part argazkia;
+	private boolean ok;
 
 	@Inject
 	private SessionBean userSession;
 
 	public String sortu() {
 		try {
-			
+
 			if(!userSession.isLoggedIn()) {
+				ok = false;
 				mezua = "Saio hasi behar duzu eskaintza sortzeko.";
 				return null;
 			}
@@ -55,10 +58,15 @@ public class CreateSaleBean implements Serializable{
 			}
 
 			int numStatus = egoerak.indexOf(egoera);
-			
-			facadeBL.createSale(izenburua, deskribapena, numStatus, prezioa, UtilDate.trim(data), userSession.getEmail(), img);
 
-			mezua = "Produktua ondo sortu da. ";
+			Sale s = facadeBL.createSale(izenburua, deskribapena, numStatus, prezioa, UtilDate.trim(data), userSession.getEmail(), img);
+			if (s != null) {
+				ok = true;
+				mezua = "Produktua ondo sortu da. ";				
+			}else {
+				ok = false;
+				mezua = "Ezin izan da produktua sortu.";
+			}			
 			return null;
 		} catch (Exception e) {
 			mezua = e.getMessage();
@@ -87,4 +95,6 @@ public class CreateSaleBean implements Serializable{
 	public String getMezua() { return mezua; }
 
 	public List<String> getEgoerak() { return egoerak; }
+
+	public boolean isOk() { return ok; }
 }
