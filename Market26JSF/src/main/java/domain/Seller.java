@@ -7,17 +7,19 @@ import java.util.Date;
 import java.util.List;
 
 import jakarta.persistence.*;
+import util.JPAUtil;
 
 @Entity
 public class Seller implements Serializable {
-	
+
 	/**
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
 	@Id 
 	private String email;
-	private String name; 
+	private String name;
+	private String password;
 	@OneToMany(fetch=FetchType.EAGER, cascade=CascadeType.PERSIST)
 	private List<Sale> sales=new ArrayList<Sale>();
 
@@ -25,12 +27,13 @@ public class Seller implements Serializable {
 		super();
 	}
 
-	public Seller(String email, String name) {
+	public Seller(String email, String name, String password) {
 		this.email = email;
 		this.name = name;
+		this.password = password;
 	}
-	
-	
+
+
 	public String getEmail() {
 		return email;
 	}
@@ -46,14 +49,19 @@ public class Seller implements Serializable {
 	public void setName(String name) {
 		this.name = name;
 	}
-	
 
-	
-	
+	public String getPassword() { 
+		return password; 
+	}
+
+	public void setPassword(String password) { 
+		this.password = password; 
+	}	
+
 	public String toString(){
 		return email+";"+name+sales;
 	}
-	
+
 	/**
 	 * This method creates/adds a sale to a seller
 	 * 
@@ -64,15 +72,15 @@ public class Seller implements Serializable {
 	 * @param publicationDate
 	 * @return Sale
 	 */
-	
-	
+
+
 
 
 	public Sale addSale(String title, String description, int status, float price,  Date pubDate, File file)  {
-		
+
 		Sale sale=new Sale(title, description, status, price,  pubDate, file, this);
-        sales.add(sale);
-        return sale;
+		sales.add(sale);
+		return sale;
 	}
 	/**
 	 * This method checks if the ride already exists for that driver
@@ -82,15 +90,15 @@ public class Seller implements Serializable {
 	 * @param date the date of the ride 
 	 * @return true if the ride exists and false in other case
 	 */
-	
-	
+
+
 	public boolean doesSaleExists(String title) {
 		for (Sale s:sales)
 			if ( s.getTitle().compareTo(title)==0 )
-			 return true;
+				return true;
 		return false;
 	}
-		
+
 	@Override
 	public boolean equals(Object obj) {
 		if (this == obj)
@@ -110,7 +118,7 @@ public class Seller implements Serializable {
 		return true;
 	}*/
 
-	public Sale removeSale (String title, String description) {return null;}
-	
-	
+	public Sale removeSale (String title, String description) {
+		return null;
+	}
 }

@@ -11,6 +11,7 @@ import javax.imageio.ImageIO;
 
 import dataAccess.HibernateDataAccess;
 import domain.Sale;
+import domain.Seller;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
@@ -38,7 +39,7 @@ public class BLFacadeImplementation implements BLFacade {
 	 */
 	public Sale createSale(String title, String description, int status, float price, Date pubDate,
 			String sellerEmail, File file)
-			throws ParamNullException, MustBeLaterThanTodayException, SaleAlreadyExistException {
+					throws ParamNullException, MustBeLaterThanTodayException, SaleAlreadyExistException {
 		return dbManager.createSale(title, description, status, price, pubDate, sellerEmail, file);
 	}
 
@@ -85,5 +86,17 @@ public class BLFacadeImplementation implements BLFacade {
 			e.printStackTrace();
 		}
 		return null;
+	}
+
+	public boolean isRegistered(String email) { 
+		return dbManager.isRegistered(email); 
+	}
+
+	public Seller login(String email, String pass) { 
+		return dbManager.login(email, pass); 
+	}
+	
+	public void register(Seller user) { 
+		dbManager.register(user); 
 	}
 }

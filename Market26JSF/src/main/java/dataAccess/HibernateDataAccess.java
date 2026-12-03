@@ -8,7 +8,6 @@ import java.util.Date;
 import java.util.List;
 
 import javax.imageio.ImageIO;
-
 import configuration.UtilDate;
 import domain.Sale;
 import domain.Seller;
@@ -44,9 +43,9 @@ public class HibernateDataAccess {
 				return;
 			}
 
-			Seller seller1 = new Seller("seller1@gmail.com", "Aitor Fernandez");
-			Seller seller2 = new Seller("seller22@gmail.com", "Ane Gaztañaga");
-			Seller seller3 = new Seller("seller3@gmail.com", "Test Seller");
+			Seller seller1 = new Seller("seller1@gmail.com", "Aitor Fernandez", "123");
+			Seller seller2 = new Seller("seller22@gmail.com", "Ane Gaztañaga","123");
+			Seller seller3 = new Seller("seller3@gmail.com", "Test Seller","123");
 
 			Date today = UtilDate.trim(new Date());
 
@@ -174,6 +173,48 @@ public class HibernateDataAccess {
 		return resizedImage;
 	}
 
-	public void open() { }
-	public void close() { }
+	public boolean isRegistered(String email) {
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			return em.find(Seller.class, email) != null;
+		} finally {
+			em.close();
+		}
+	}
+
+	public Seller login(String email, String pass) {
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			List<Seller> users = em
+					.createQuery("SELECT s FROM Seller s WHERE s.email = ?1 AND s.password = ?2", Seller.class)
+					.setParameter(1, email)
+					.setParameter(2, pass)
+					.getResultList();
+			if(users.isEmpty()) {
+				return null;
+			}else {
+				return users.get(0);
+			}
+		} finally {
+			em.close();
+		}
+	}
+
+	public void register(Seller user) {
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			em.getTransaction().begin();
+			em.persist(user);
+			em.getTransaction().commit();
+		} catch (RuntimeException e) {
+			if (em.getTransaction().isActive()) em.getTransaction().rollback();
+			throw e;
+		} finally {
+			em.close();
+		}
+	}
+	
+	public void close() {
+		
+	}
 }

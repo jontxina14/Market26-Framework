@@ -9,13 +9,28 @@
 	<h:body>
 		<h1>Market26</h1>
 		<h:form styleClass="contenedor">
-			<h3>Aukeratu egin nahi duzuna</h3>
-			<div class="botoi-lerroa">
-				<p:commandButton value="Sortu eskaintza" action="EskaintzaSortu"
-					ajax="false" />
-				<p:commandButton value="Eskaintzak kontsultatu" action="EskaintzaKontsultatu"
-					ajax="false" />
-			</div>
+			<h:panelGroup rendered="#{!userSession.loggedIn}">
+				<h3>Aukeratu egin nahi duzuna</h3>
+				<div class="botoi-lerroa">
+					<p:commandButton value="Saio Hasi" action="Login" ajax="false" />
+					<p:commandButton value="Erregistratu" action="Register"
+						ajax="false" />
+					<p:commandButton value="Eskaintzak kontsultatu"
+						action="EskaintzaKontsultatu" ajax="false" />
+				</div>
+			</h:panelGroup>
+
+			<h:panelGroup rendered="#{userSession.loggedIn}">
+				<h3>Kaixo, #{userSession.name}!</h3>
+				<div class="botoi-lerroa">
+					<p:commandButton value="Sortu eskaintza" action="EskaintzaSortu"
+						ajax="false" />
+					<p:commandButton value="Eskaintzak kontsultatu"
+						action="EskaintzaKontsultatu" ajax="false" />
+					<p:commandButton value="Saioa itxi" action="#{userSession.logout}"
+						ajax="false" />
+				</div>
+			</h:panelGroup>
 		</h:form>
 	</h:body>
 </f:view>
