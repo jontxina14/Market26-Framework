@@ -3,6 +3,9 @@
 	xmlns:f="jakarta.faces.core" xmlns:p="jakarta.faces.passthrough"
 	xmlns:pf="primefaces">
 <f:view>
+	<f:metadata>
+		<f:viewAction action="#{userSession.requireLogin}" />
+	</f:metadata>
 	<h:head>
 		<title>Sortu eskaintza</title>
 		<h:outputStylesheet library="css" name="style.css" />
@@ -10,7 +13,8 @@
 	<h:body>
 		<h1>Sortu eskaintza</h1>
 
-		<h:form id="sortuEsk" enctype="multipart/form-data" styleClass="contenedor">
+		<h:form id="sortuEsk" enctype="multipart/form-data"
+			styleClass="contenedor">
 			<h:panelGrid columns="3" styleClass="formularioa">
 
 				<h:outputLabel for="izenburua" value="Izenburua:" />
@@ -26,7 +30,8 @@
 					requiredMessage="Deskribapena beharrezkoa da.">
 					<f:ajax event="blur" render="deskribapenaMezua" />
 				</h:inputTextarea>
-				<h:message id="deskribapenaMezua" for="deskribapena" styleClass="errorea" />
+				<h:message id="deskribapenaMezua" for="deskribapena"
+					styleClass="errorea" />
 
 				<h:outputLabel for="prezioa" value="Prezioa:" />
 				<h:inputText id="prezioa" value="#{createSaleBean.prezioa}"
@@ -46,8 +51,8 @@
 
 				<h:outputLabel for="data" value="Argitaratze data:" />
 				<pf:datePicker id="data" value="#{createSaleBean.data}"
-					pattern="yyyy-MM-dd" inline="false"
-					required="true" requiredMessage="Data beharrezkoa da."
+					pattern="yyyy-MM-dd" inline="false" required="true"
+					requiredMessage="Data beharrezkoa da."
 					converterMessage="Data baliogabea.">
 					<pf:ajax event="dateSelect" update="dataMezua" />
 					<pf:ajax event="change" update="dataMezua" />

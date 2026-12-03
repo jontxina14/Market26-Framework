@@ -13,6 +13,7 @@ import java.util.List;
 import businessLogic.BLFacade;
 import configuration.UtilDate;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.servlet.http.Part;
 
@@ -34,10 +35,16 @@ public class CreateSaleBean implements Serializable{
 
 	private Part argazkia;
 
-	private String sellerMail = "seller1@gmail.com";
+	@Inject
+	private SessionBean userSession;
 
 	public String sortu() {
 		try {
+			
+			if(!userSession.isLoggedIn()) {
+				mezua = "Saio hasi behar duzu eskaintza sortzeko.";
+				return null;
+			}
 
 			File img = null;
 			if (argazkia != null && argazkia.getSize() > 0) {
@@ -49,7 +56,7 @@ public class CreateSaleBean implements Serializable{
 
 			int numStatus = egoerak.indexOf(egoera);
 			
-			facadeBL.createSale(izenburua, deskribapena, numStatus, prezioa, UtilDate.trim(data), sellerMail, img);
+			facadeBL.createSale(izenburua, deskribapena, numStatus, prezioa, UtilDate.trim(data), userSession.getEmail(), img);
 
 			mezua = "Produktua ondo sortu da. ";
 			return null;

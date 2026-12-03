@@ -7,7 +7,6 @@ import java.util.Date;
 import java.util.List;
 
 import jakarta.persistence.*;
-import util.JPAUtil;
 
 @Entity
 public class Seller implements Serializable {
@@ -20,7 +19,7 @@ public class Seller implements Serializable {
 	private String email;
 	private String name;
 	private String password;
-	@OneToMany(fetch=FetchType.EAGER, cascade=CascadeType.PERSIST)
+	@OneToMany(mappedBy = "seller", fetch=FetchType.EAGER, cascade=CascadeType.PERSIST)
 	private List<Sale> sales=new ArrayList<Sale>();
 
 	public Seller() {
