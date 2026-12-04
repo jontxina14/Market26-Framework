@@ -29,8 +29,7 @@ public class LoginBean {
 			userSession.login(u.getEmail(), u.getName());
 			return "Hasiera?faces-redirect=true";
 		} catch (Exception e) {
-			FacesContext.getCurrentInstance().addMessage(null,
-					new FacesMessage(e.getMessage() != null ? e.getMessage() : "Errorea: " + e));
+			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(e.getMessage() != null ? e.getMessage() : "Errorea: " + e));
 			return null;
 		}
 	}

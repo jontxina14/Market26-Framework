@@ -14,6 +14,7 @@ import businessLogic.BLFacade;
 import configuration.UtilDate;
 import domain.Sale;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 @Named("querySalesBean")
@@ -23,7 +24,9 @@ public class QuerySalesBean implements Serializable {
 	private static final long serialVersionUID = 1L;
 
 	BLFacade facadeBL = FacadeBean.getBusinessLogic();
-
+	
+	@Inject
+	private SessionBean userSession;
 	private String bilaketa = "";
 	private List<Sale> salmentak;
 	private Sale aukeratua;
@@ -34,7 +37,11 @@ public class QuerySalesBean implements Serializable {
 	public String bilatu() {
 		try {
 			Date today = UtilDate.trim(new Date());
-			salmentak = facadeBL.getPublishedSales(bilaketa, today);
+			String exclude = null;
+			if(userSession.isLoggedIn()) {
+				exclude = userSession.getEmail();
+			}
+			salmentak = facadeBL.getPublishedSales(bilaketa, today,exclude);
 			mezua = "";
 			if (salmentak.isEmpty()) {
 				mezua = "Ez da produkturik aurkitu";

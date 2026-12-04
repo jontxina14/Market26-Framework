@@ -53,13 +53,6 @@ public class BLFacadeImplementation implements BLFacade {
 	/**
 	 * {@inheritDoc}
 	 */
-	public List<Sale> getPublishedSales(String desc, Date pubDate) {
-		return dbManager.getPublishedSales(desc, pubDate);
-	}
-
-	/**
-	 * {@inheritDoc}
-	 */
 	public BufferedImage getFile(String fileName) {
 		return dbManager.getFile(fileName);
 	}
@@ -98,5 +91,13 @@ public class BLFacadeImplementation implements BLFacade {
 	
 	public void register(Seller user) { 
 		dbManager.register(user); 
+	}
+	
+	public List<Sale> getPublishedSales(String desc, Date pubDate, String excludeEmail) {
+		return dbManager.getPublishedSales(desc, pubDate, excludeEmail);
+	}
+
+	public List<Sale> getSalesBySeller(String email, String filter) {
+		return dbManager.getSalesBySeller(email, filter);
 	}
 }

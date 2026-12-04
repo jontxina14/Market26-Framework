@@ -7,7 +7,7 @@ body {
 }
 
 h1 {
-    color: rgb(12, 29, 44);
+    color: rgb(5, 5, 122);
     text-align: center;
     margin-bottom: 25px;
 }
@@ -18,7 +18,7 @@ h3 {
 }
 
 .contenedor {
-    max-width: 650px;
+    max-width: 800px;
     margin: 0 auto;
     background: #ffffff;
     padding: 25px 30px;

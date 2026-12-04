@@ -134,16 +134,34 @@ public class HibernateDataAccess {
 		} finally {
 			em.close();
 		}
-	}
+	}	
 
-	public List<Sale> getPublishedSales(String desc, Date pubDate) {
-		System.out.println(">> HibernateDataAccess: getPublishedSales=> desc= " + desc);
+	public List<Sale> getPublishedSales(String desc, Date pubDate, String excludeEmail) {
 		EntityManager em = JPAUtil.getEntityManager();
 		try {
-			em.getTransaction().begin();
-			List<Sale> res = em.createQuery("SELECT s FROM Sale s WHERE s.title LIKE ?1 AND s.pubDate <= ?2", Sale.class).setParameter(1, "%" + desc + "%").setParameter(2, pubDate).getResultList();
-			em.getTransaction().commit();
-			return res;
+			String query = "SELECT s FROM Sale s WHERE s.title LIKE ?1 AND s.pubDate <= ?2";
+			if (excludeEmail != null) {
+				query += " AND s.seller.email <> ?3";
+			}
+			var res = em.createQuery(query, Sale.class).setParameter(1, "%" + desc + "%").setParameter(2, pubDate);
+			if (excludeEmail != null) {
+				res.setParameter(3, excludeEmail);
+			}
+			return res.getResultList();
+		} catch (RuntimeException e) {
+			if (em.getTransaction().isActive()) {
+				em.getTransaction().rollback();
+			}
+			throw e;
+		} finally {
+			em.close();
+		}
+	}
+
+	public List<Sale> getSalesBySeller(String email, String filter) {
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			return em.createQuery("SELECT s FROM Sale s WHERE s.seller.email = ?1 AND s.title LIKE ?2 ORDER BY s.pubDate DESC",Sale.class).setParameter(1, email).setParameter(2, "%" + filter + "%").getResultList();
 		} catch (RuntimeException e) {
 			if (em.getTransaction().isActive()) {
 				em.getTransaction().rollback();
@@ -213,8 +231,8 @@ public class HibernateDataAccess {
 			em.close();
 		}
 	}
-	
+
 	public void close() {
-		
+
 	}
 }
