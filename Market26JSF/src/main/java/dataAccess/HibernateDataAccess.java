@@ -9,6 +9,7 @@ import java.util.List;
 
 import javax.imageio.ImageIO;
 import configuration.UtilDate;
+import domain.Comment;
 import domain.Sale;
 import domain.Seller;
 import exceptions.MustBeLaterThanTodayException;
@@ -231,7 +232,37 @@ public class HibernateDataAccess {
 			em.close();
 		}
 	}
+	
+	public Comment addComment(int saleNumber, String authorEmail, String text) {
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			em.getTransaction().begin();
+			Sale sale = em.find(Sale.class, saleNumber);
+			Seller author = em.find(Seller.class, authorEmail);
+			if (sale == null || author == null) {
+				em.getTransaction().rollback();
+				return null;
+			}
+			Comment c = new Comment(text, new Date(), author, sale);
+			em.persist(c);
+			em.getTransaction().commit();
+			return c;
+		} catch (RuntimeException e) {
+			if (em.getTransaction().isActive()) em.getTransaction().rollback();
+			throw e;
+		} finally {
+			em.close();
+		}
+	}
 
+	public List<Comment> getComments(int saleNumber) {
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			return em.createQuery("SELECT c FROM Comment c WHERE c.sale.saleNumber = ?1 ORDER BY c.date DESC",Comment.class).setParameter(1, saleNumber).getResultList();
+		} finally {
+			em.close();
+		}
+	}
 	public void close() {
 
 	}

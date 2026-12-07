@@ -10,6 +10,7 @@ import java.util.List;
 import javax.imageio.ImageIO;
 
 import dataAccess.HibernateDataAccess;
+import domain.Comment;
 import domain.Sale;
 import domain.Seller;
 import exceptions.MustBeLaterThanTodayException;
@@ -99,5 +100,13 @@ public class BLFacadeImplementation implements BLFacade {
 
 	public List<Sale> getSalesBySeller(String email, String filter) {
 		return dbManager.getSalesBySeller(email, filter);
+	}
+	
+	public Comment addComment(int saleNumber, String authorEmail, String text) {
+		return dbManager.addComment(saleNumber, authorEmail, text);
+	}
+
+	public List<Comment> getComments(int saleNumber) {
+		return dbManager.getComments(saleNumber);
 	}
 }

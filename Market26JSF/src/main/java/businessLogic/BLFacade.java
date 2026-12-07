@@ -4,6 +4,7 @@ import java.io.File;
 import java.util.Date;
 import java.util.List;
 
+import domain.Comment;
 import domain.Sale;
 import domain.Seller;
 import exceptions.MustBeLaterThanTodayException;
@@ -63,5 +64,9 @@ public interface BLFacade  {
 	public List<Sale> getPublishedSales(String desc, Date pubDate, String excludeEmail);
 	
 	public List<Sale> getSalesBySeller(String email, String filter);
+	
+	public Comment addComment(int saleNumber, String authorEmail, String text);
+	
+	public List<Comment> getComments(int saleNumber);
 
 }
