@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core" xmlns:p="primefaces">
+<f:view>
+	<h:head>
+		<title>Eskaintzak prezioz kontsultatu</title>
+		<h:outputStylesheet library="css" name="style.css" />
+	</h:head>
+	<h:body>
+		<h1>Eskaintzak prezioz kontsultatu</h1>
+
+		<h:form id="prezioForm" styleClass="contenedor">
+			<div class="bilaketa-lerroa">
+				<h:outputLabel for="prezioa" value="Prezioa(max):" />
+				<h:inputText id="prezioa" value="#{queryPriceBean.prezioa}"
+					required="true" requiredMessage="Prezioa beharrezkoa da."
+					converterMessage="Zenbaki bat sartu behar duzu."
+					validatorMessage="Prezioa 0 edo handiagoa izan behar da.">
+					<f:validateDoubleRange minimum="0" />
+					<f:ajax event="blur" execute="@this" render="prezioaMezua" />
+				</h:inputText>
+				<p:commandButton value="Bilatu" action="#{queryPriceBean.bilatu}"
+					ajax="false" />
+			</div>
+			<h:message id="prezioaMezua" for="prezioa" styleClass="errorea" />
+
+			<h:outputText value="#{queryPriceBean.mezua}" styleClass="errorea" />
+
+			<p:dataTable id="taula" value="#{queryPriceBean.salmentak}"
+				var="item" styleClass="taula">
+				<f:facet name="header">Produktuak</f:facet>
+
+				<p:column>
+					<f:facet name="header">Izenburua</f:facet>
+					#{item.title}
+				</p:column>
+				<p:column>
+					<f:facet name="header">Prezioa</f:facet>
+					#{item.price}
+				</p:column>
+				<p:column>
+					<f:facet name="header">Argitaratze data</f:facet>
+					<h:outputText value="#{item.publicationDate}">
+						<f:convertDateTime pattern="dd-MM-yyyy" timeZone="Europe/Madrid" />
+					</h:outputText>
+				</p:column>
+				<p:column>
+					<f:facet name="header"></f:facet>
+					<p:commandButton value="Ikusi"
+						action="#{querySalesBean.ikusi(item)}"
+						ajax="false" />
+				</p:column>
+			</p:dataTable>
+
+			<div class="botoi-lerroa">
+				<p:button value="Itxi" outcome="Hasiera" />
+			</div>
+		</h:form>
+	</h:body>
+</f:view>
+</html>

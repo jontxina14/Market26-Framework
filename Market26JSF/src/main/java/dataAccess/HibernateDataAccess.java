@@ -172,6 +172,24 @@ public class HibernateDataAccess {
 			em.close();
 		}
 	}
+	
+	public List<Sale> getPublishedSalesByPrice(float maxPrice, Date pubDate, String excludeEmail) {
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			String jpql = "SELECT s FROM Sale s WHERE s.price <= ?1 AND s.pubDate <= ?2";
+			if (excludeEmail != null) {
+				jpql += " AND s.seller.email <> ?3";
+			}
+			jpql += " ORDER BY s.price ASC";
+			var q = em.createQuery(jpql, Sale.class).setParameter(1, maxPrice).setParameter(2, pubDate);
+			if (excludeEmail != null) {
+				q.setParameter(3, excludeEmail);
+			}
+			return q.getResultList();
+		} finally {
+			em.close();
+		}
+	}
 
 	public BufferedImage getFile(String fileName) {
 		File file = new File(basePath + fileName);

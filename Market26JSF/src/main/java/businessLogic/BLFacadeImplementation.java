@@ -109,4 +109,8 @@ public class BLFacadeImplementation implements BLFacade {
 	public List<Comment> getComments(int saleNumber) {
 		return dbManager.getComments(saleNumber);
 	}
+	
+	public List<Sale> getPublishedSalesByPrice(float maxPrice, Date pubDate, String excludeEmail) {
+		return dbManager.getPublishedSalesByPrice(maxPrice, pubDate, excludeEmail);
+	}
 }

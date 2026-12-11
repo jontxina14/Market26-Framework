@@ -68,5 +68,7 @@ public interface BLFacade  {
 	public Comment addComment(int saleNumber, String authorEmail, String text);
 	
 	public List<Comment> getComments(int saleNumber);
+	
+	public List<Sale> getPublishedSalesByPrice(float maxPrice, Date pubDate, String excludeEmail);
 
 }
